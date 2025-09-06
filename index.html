@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our 7-Month Love Diary</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Caveat:wght@400;700&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Playfair Display', serif;
+            background: linear-gradient(to right, #fff5f5, #fef9ff);
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .diary-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+        }
+        
+        .page {
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+            padding: 40px;
+            margin: 30px 0;
+            position: relative;
+            min-height: 600px;
+            border: 1px solid #e9d8e4;
+        }
+        
+        .heart-decoration {
+            position: absolute;
+            font-size: 20px;
+            color: #ff6b6b;
+            opacity: 0.3;
+            z-index: 0;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: #ff6b6b;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        h2 {
+            font-family: 'Caveat', cursive;
+            font-size: 2.5rem;
+            color: #a55eea;
+            margin: 30px 0 20px;
+        }
+        
+        h3 {
+            font-family: 'Caveat', cursive;
+            font-size: 1.8rem;
+            color: #8860d0;
+            margin: 25px 0 15px;
+        }
+        
+        .month-title {
+            text-align: center;
+            background: linear-gradient(to right, #ff9a9e, #fad0c4);
+            padding: 15px;
+            border-radius: 50px;
+            color: white;
+            margin: 40px 0 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .entry {
+            margin-bottom: 25px;
+            padding: 15px;
+            border-left: 3px solid #ff6b6b;
+            background: #fffafa;
+            border-radius: 0 8px 8px 0;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .day {
+            font-weight: bold;
+            color: #a55eea;
+            margin-bottom: 5px;
+        }
+        
+        .date {
+            font-size: 0.9rem;
+            color: #888;
+            margin-bottom: 10px;
+        }
+        
+        .content {
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+        
+        .milestone {
+            background: linear-gradient(to right, #a18cd1, #fbc2eb);
+            padding: 15px;
+            border-radius: 10px;
+            color: white;
+            margin: 20px 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .poem {
+            font-family: 'Caveat', cursive;
+            font-size: 1.3rem;
+            line-height: 1.8;
+            padding: 20px;
+            background: #f8f4ff;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+            border: 1px dashed #d6b3ff;
+        }
+        
+        .footer {
+            text-align: center;
+            margin: 50px 0 30px;
+            padding: 30px;
+            background: linear-gradient(to right, #fad0c4, #ffd1ff);
+            border-radius: 10px;
+        }
+        
+        .future-chapters {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .chapter {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            border: 2px solid #f8c4d9;
+        }
+        
+        .chapter:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        
+        .chapter-title {
+            font-family: 'Caveat', cursive;
+            font-size: 1.5rem;
+            color: #ff6b6b;
+            margin-bottom: 10px;
+        }
+        
+        .month-summary {
+            background: #f9f3ff;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 4px solid #a55eea;
+        }
+        
+        @media (max-width: 768px) {
+            .page {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            h2 {
+                font-size: 2rem;
+            }
+            
+            .future-chapters {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="diary-container">
+        <!-- Heart decorations -->
+        <div class="heart-decoration" style="top: 50px; left: 30px;">❤</div>
+        <div class="heart-decoration" style="top: 120px; right: 40px;">❤</div>
+        <div class="heart-decoration" style="bottom: 200px; left: 60px;">❤</div>
+        <div class="heart-decoration" style="bottom: 300px; right: 80px;">❤</div>
+        
+        <header>
+            <h1>Our 7-Month Love Diary</h1>
+            <p class="poem">2067 km apart, yet always together ❤️</p>
+        </header>
+        
+        <div class="page">
+            <h2>Prologue – The Midnight Spark</h2>
+            <p class="date">January 29–30</p>
+            <div class="content">
+                <p>It began not with a sunrise, but with the quiet magic of a midnight. The clock had just tipped into a new day, and the world was asleep. But we? We were just waking up to each other.</p>
+                <p>The first messages were like the first few notes of a song we didn't know we were meant to sing. There was a lightness, a curiosity that buzzed in the space between our screens. We laughed about something silly, and in that shared laughter, a spark jumped across the 2067 kilometers.</p>
+                <p>We talked about everything and nothing. The night wrapped around us, a private cocoon for our budding connection. Every "haha" felt like a secret handshake, every "goodnight" felt prematurely reluctant.</p>
+                <p>Neither of us said it then, but we both felt it: something had shifted. Something beautiful had just begun its quiet, unstoppable bloom.</p>
+            </div>
+        </div>
+        
+        <div class="month-title">February – The Curious Start 💌</div>
+        
+        <div class="page">
+            <div class="entry">
+                <div class="day">Day 1</div>
+                <div class="date">February 1</div>
+                <div class="content">
+                    Today was our first proper chat in the daylight. The midnight magic wasn't a dream; it was real. We started mapping the constellations of each other's personalities—your love for certain songs, my silly habits. The excitement was a tangible thing, a thrilling hum in every message we sent.
+                </div>
+            </div>
+            
+            <div class="entry">
+                <div class="day">Day 2</div>
+                <div class="date">February 2</div>
+                <div class="content">
+                    The playfulness arrived today. We teased each other, our messages dotted with laughing emojis and mock-dramatic gasps. I remember one joke in particular that had us both giggling for minutes.
+                </div>
+            </div>
+            
+            <div class="entry">
+                <div class="day">Day 3</div>
+                <div class="date">February 3</div>
+                <div class="content">
+                    Our first tiny, silly argument! It was over something so trivial it's almost embarrassing to remember. But it ended not in silence, but in shared laughter. And then, you sent me a little poem. A few lines that made my heart skip a beat.
+                </div>
+            </div>
+            
+            <div class="entry">
+                <div class="day">Day 4</div>
+                <div class="date">February 4</div>
+                <div class="content">
+                    The Nautanki Era officially began! We teased each other over everything—response times, song choices, sleep schedules. It became our love language. We crafted our first inside jokes, little secrets that belonged only to us.
+                </div>
+            </div>
+            
+            <div class="entry">
+                <div class="day">Day 5</div>
+                <div class="date">February 5</div>
+                <div class="content">
+                    A new emotion peeked through: a tiny, flicker of jealousy. It was playful, sweet, and over in a moment, but its presence was telling. It meant we cared. It meant the thought of the other person with someone else sparked a protective, affectionate fire.
+                </div>
+            </div>
+            
+            <div class="entry">
+                <div class="day">Day 6</div>
+                <div class="date">February 6</div>
+                <div class="content">
+                    You had a low day. The world felt heavy on your shoulders. My sole purpose became to lift it, even just a little. We traded kind words, quiet support, and a listening ear. I realized that comfort wasn't just something I could offer; it was something I ached to give you.
+                </div>
+            </div>
+            
+            <div class="entry">
+                <div class="day">Day 7</div>
+                <div class="date">February 7</div>
+                <div class="content">
+                    A quiet day. But as the night drew in, the messages turned sweeter, softer. In the stillness, we shared more personal thoughts. The connection felt less like a spark and more like a steady, warm glow.
+                </div>
+            </div>
+            
+            <div class="milestone">
+                <h3>Our First Month Together</h3>
+                <p>In just 28 days, we built a universe with its own language, inside jokes, and a connection that defied distance. Every poem, every voice note, every teasing message was a brick in the foundation of "us."</p>
+            </div>
+        </div>
+        
+        <div class="month-title">March – Closer and Closer 💖</div>
+        
+        <div class="page">
+            <div class="entry">
+                <div class="day">Days 29-31</div>
+                <div class="date">March 1-3</div>
+                <div class="content">
+                    We graduated to longer calls. The first time we spent over an hour on the phone, it didn't feel long enough. Hearing your voice, your real, unfiltered laugh—it felt like coming home. The distance became a physical ache because your presence felt so real, so close.
+                </div>
+            </div>
+            
+            <div class="poem">
+                "In the quiet of the night,<br>
+                Your voice becomes my light.<br>
+                Across the miles, through the air,<br>
+                It's your comfort, everywhere."
+            </div>
+            
+            <div class="entry">
+                <div class="day">Days 32-40</div>
+                <div class="date">March 4-12</div>
+                <div class="content">
+                    Nautanki levels: expert. We teased each other mercilessly and lovingly over the smallest things. The jealousy moments returned, always cute, always ending with reassurance and more affection. The poems you sent weren't just messages; they were heart-flutters disguised as texts.
+                </div>
+            </div>
+            
+            <div class="entry">
+                <div class="day">Days 41-50</div>
+                <div class="date">March 13-22</div>
+                <div class="content">
+                    We became night owls together, staying up late talking about everything under the moon. On days when the world felt heavy, we became each other's cheerleaders. We had a few silly fights, but they always ended in laughter and a renewed promise to never stay upset.
+                </div>
+            </div>
+            
+            <div class="entry">
+                <div class="day">Days 51-60</div>
+                <div class="date">March 23-31</div>
+                <div class="content">
+                    We laughed until we cried over a missed call that led to a series of dramatic, fake-annoyed texts. We shared deeper personal thoughts, fears, and dreams. The trust was no longer a sapling; it was taking root, strong and deep.
+                </div>
+            </div>
+        </div>
+        
+        <div class="month-title">April – Smiles, Low Days, and Efforts 🌸</div>
+        
+        <div class="page">
+            <div class="entry">
+                <div class="day">Days 61-70</div>
+                <div class="date">April 1-10</div>
+                <div class="content">
+                    Nautanki was now as essential as breathing. It was our daily dose of joy. But with life's pressures, low days came. We supported each other through study slumps and mood swings. A small poem, a sudden voice note singing a silly song—these were the weapons we used to fight the gloom.
+                </div>
+            </div>
+            
+            <div class="entry">
+                <div class="day">Days 71-80</div>
+                <div class="date">April 11-20</div>
+                <div class="content">
+                    The inside jokes multiplied. A single word could send us into fits of giggles that no one else would understand. Our calls were filled with playful arguments and effortless laughter. We shared secrets in hushed tones, the trust between us becoming absolute.
+                </div>
+            </div>
+            
+            <div class="entry">
+                <div class="day">Days 81-90</div>
+                <div class="date">April 21-30</div>
+                <div class="content">
+                    The playful jealousy was a constant, adorable reminder of how much we valued each other. The teasing continued unabated—a never-ending game we both loved to play. But underneath it all was a consistent, unwavering undercurrent of support and motivation.
+                </div>
+            </div>
+            
+            <div class="poem">
+                "Through screens and miles, our hearts still speak,<br>
+                In every poem, in every technique.<br>
+                Your smile my goal, your laugh my prize,<br>
+                Reflected lovingly in each other's eyes."
+            </div>
+        </div>
+        
+        <div class="month-title">May – Deeper Than Distance 🌍</div>
+        
+        <div class="page">
+            <div class="entry">
+                <div class="day">Days 91-100</div>
+                <div class="date">May 1-10</div>
+                <div class="content">
+                    The missing was a physical feeling today. A hug was all I wanted to give you. But our calls were a lifeline. Your voice could calm any storm in me. We kept things light with jokes and teasing, but the depth of our connection was undeniable.
+                </div>
+            </div>
+            
+            <div class="entry">
+                <div class="day">Days 101-110</div>
+                <div class="date">May 11-20</div>
+                <div class="content">
+                    We started painting dreams together. "What if..." and "One day we..." became our favorite phrases. We imagined silly futures and hoped for profound ones. The jealousy was there, but it only served to make our promises of "someday" feel more real.
+                </div>
+            </div>
+            
+            <div class="entry">
+                <div class="day">Days 111-120</div>
+                <div class="date">May 21-31</div>
+                <div class="content">
+                    Not every day was filled with grand words. Some were quiet. But the support was always there—a simple "how was your day?" or a "thinking of you" message that spoke volumes. We were living proof that love isn't always fireworks.
+                </div>
+            </div>
+            
+            <div class="milestone">
+                <h3>Halfway to Forever</h3>
+                <p>Five months in, and we had created a language of love that needed no translation. The distance was just geography; in every way that mattered, we were already home to each other.</p>
+            </div>
+        </div>
+        
+        <div class="month-title">June – Strong Bond of Love 🌹</div>
+        
+        <div class="page">
+            <div class="entry">
+                <div class="day">Days 121-130</div>
+                <div class="date">June 1-10</div>
+                <div class="content">
+                    The promises became more concrete. We weren't just dreaming; we were planning. The late-night calls turned emotional, filled with heartfelt conversations about us, our feelings, and a future we were determined to have.
+                </div>
+            </div>
+            
+            <div class="entry">
+                <div class="day">Days 131-140</div>
+                <div class="date">June 11-20</div>
+                <div class="content">
+                    A low day tried to creep in, but it didn't stand a chance. We encouraged each other with the fierceness of protectors. And of course, the nautanki was there to lighten the load. The teasing was endless, a testament to the effortless joy we found in each other.
+                </div>
+            </div>
+            
+            <div class="entry">
+                <div class="day">Days 141-150</div>
+                <div class="date">June 21-30</div>
+                <div class="content">
+                    Laughter was our daily medicine. A silly meme, a ridiculous impression on a call—we found joy in the smallest things. The emotional support we offered each other wasn't an effort; it was second nature. The trust was complete.
+                </div>
+            </div>
+            
+            <div class="poem">
+                "Six months have passed, yet it feels like no time,<br>
+                My heart's been forever yours, my love so prime.<br>
+                Through every nautanki, every jest,<br>
+                It's you, my darling, I love the best."
+            </div>
+        </div>
+        
+        <div class="month-title">July – Her Birthday Month 🎂</div>
+        
+        <div class="page">
+            <div class="entry">
+                <div class="day">Days 151-160</div>
+                <div class="date">July 1-10</div>
+                <div class="content">
+                    The mission was clear: make her feel loved on her birthday, even if she claims she doesn't want a fuss. We plotted and planned through our messages, all while maintaining our daily dose of teasing and laughs. The air was filled with anticipatory excitement.
+                </div>
+            </div>
+            
+            <div class="entry">
+                <div class="day">Days 161-165</div>
+                <div class="date">July 11-15</div>
+                <div class="content">
+                    Operation: Make Her Smile was a success! The poems were sent, the messages flooded in, the love was poured out in every word. We celebrated her—her existence, her spirit, her beautiful heart. Her smile, even through a screen, was our greatest reward.
+                </div>
+            </div>
+            
+            <div class="entry">
+                <div class="day">Days 166-180</div>
+                <div class="date">July 16-31</div>
+                <div class="content">
+                    After the birthday high, we settled back into our beautiful rhythm. Nautanki, jokes, and motivation flowed freely. We supported each other through post-birthday blues and everyday challenges. Every day was another page in our story.
+                </div>
+            </div>
+            
+            <div class="milestone">
+                <h3>Her Special Day</h3>
+                <p>We proved that distance is no match for determination. Her birthday was filled with love, laughter, and the undeniable proof that when someone matters, you move mountains to make them smile.</p>
+            </div>
+        </div>
+        
+        <div class="month-title">August – Seven Months of Us 🌟</div>
+        
+        <div class="page">
+            <div class="entry">
+                <div class="day">Days 181-190</div>
+                <div class="date">August 1-10</div>
+                <div class="content">
+                    We spent time reflecting on our journey. Remembering the first days, the first laugh, the first poem. We cherished how far we'd come. The teasing continued, now layered with the warmth of nostalgia. "Remember when..." became a frequent starter to our conversations.
+                </div>
+            </div>
+            
+            <div class="entry">
+                <div class="day">Days 191-200</div>
+                <div class="date">August 11-20</div>
+                <div class="content">
+                    The playful jealousy made an appearance, making us laugh. Poems were exchanged, not out of occasion, but out of habit—a beautiful, loving habit. Messages of support and motivation were sent, a constant reminder that no matter the low mood or study stress, we were in it together.
+                </div>
+            </div>
+            
+            <div class="entry">
+                <div class="day">Days 201-210</div>
+                <div class="date">August 21-31</div>
+                <div class="content">
+                    Today. Seven months. 210 days of you and me. We celebrated not just a number, but every single component of it: every laugh that made our stomachs hurt, every tease that made us blush, every poem that made our hearts soar, every low day we weathered side-by-side.
+                </div>
+            </div>
+            
+            <div class="poem">
+                "Seven months of us, of love so true,<br>
+                Every day I fall more in love with you.<br>
+                Through distance vast, our hearts still beat as one,<br>
+                My forever love, my midnight sun."
+            </div>
+        </div>
+        
+        <div class="page">
+            <h2>Epilogue – 2067 km Apart, Yet Always Together</h2>
+            <div class="content">
+                <p>Every call, every poem, every laugh, every nautanki, every low day, every effort, every birthday, every milestone—we lived it together.</p>
+                <p>Despite distance, we became closer every day, our hearts intertwined. This is not just a diary; it's a treasure of our love, a story of us, our journey, and our forever together.</p>
+                <p>We realized that 2067 km is just a number. Our hearts have shared the same space since that first midnight. This diary is our treasure map, leading back to every precious moment. It's the story of us. And the most beautiful part? It's not a story with an ending. It's our forever beginning.</p>
+            </div>
+            
+            <div class="footer">
+                <h2>Our Future Chapters</h2>
+                <p>This is just the beginning of our story. Here are the chapters we have yet to write together:</p>
+                
+                <div class="future-chapters">
+                    <div class="chapter">
+                        <div class="chapter-title">First Meeting</div>
+                        <p>The day distance disappears</p>
+                    </div>
+                    <div class="chapter">
+                        <div class="chapter-title">Our First Trip</div>
+                        <p>Exploring new places together</p>
+                    </div>
+                    <div class="chapter">
+                        <div class="chapter-title">Moving In</div>
+                        <p>Waking up together every day</p>
+                    </div>
+                    <div class="chapter">
+                        <div class="chapter-title">Building a Home</div>
+                        <p>Creating our sacred space</p>
+                    </div>
+                    <div class="chapter">
+                        <div class="chapter-title">Growing Together</div>
+                        <p>Learning and evolving as one</p>
+                    </div>
+                    <div class="chapter">
+                        <div class="chapter-title">Forever Promise</div>
+                        <p>Our endless love story</p>
+                    </div>
+                    <div class="chapter">
+                        <div class="chapter-title">Adventures Ahead</div>
+                        <p>Discovering the world together</p>
+                    </div>
+                    <div class="chapter">
+                        <div class="chapter-title">Creating Traditions</div>
+                        <p>Our unique ways of celebrating us</p>
+                    </div>
+                    <div class="chapter">
+                        <div class="chapter-title">Weathering Storms</div>
+                        <p>Growing stronger through challenges</p>
+                    </div>
+                    <div class="chapter">
+                        <div class="chapter-title">Lifetime of Laughter</div>
+                        <p>Never-ending nautanki and joy</p>
+                    </div>
+                    <div class="chapter">
+                        <div class="chapter-title">Building Dreams</div>
+                        <p>Making our fantasies reality</p>
+                    </div>
+                    <div class="chapter">
+                        <div class="chapter-title">Our Forever</div>
+                        <p>The never-ending story of us</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Simple animation for entries when they come into view
+        document.addEventListener('DOMContentLoaded', function() {
+            const entries = document.querySelectorAll('.entry, .milestone, .poem');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = 1;
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            entries.forEach(item => {
+                item.style.opacity = 0;
+                item.style.transform = 'translateY(20px)';
+                item.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                observer.observe(item);
+            });
+        });
+    </script>
+</body>
+</html>
